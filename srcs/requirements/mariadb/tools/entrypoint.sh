@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 if [ ! -d "/var/lib/mysql/${MYSQL_DATABASE}" ]; then
 	echo "First boot: Initializing database and users..."
