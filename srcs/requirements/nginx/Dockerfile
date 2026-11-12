@@ -12,7 +12,9 @@ RUN mkdir -p /etc/nginx/ssl && \
     -out /etc/nginx/ssl/inception.crt \
     -subj "/C=MA/ST=Benguerir/L=Benguerir/O=42/OU=1337/CN=aabouriz.42.fr"
 
-COPY conf/nginx.conf /etc/nginx/conf.d/default.conf
+COPY conf/nginx.conf /etc/nginx/sites-available/default
+
+EXPOSE 443
 
 ENTRYPOINT ["nginx"]
 
