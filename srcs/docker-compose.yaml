@@ -1,0 +1,71 @@
+services:
+  mariadb:
+    build: .requirements/mariadb
+    image: mariadb:v1337
+    container_name: mariadb
+    restart: on-failure
+    env_file: .env
+    secrets:
+      - db_password
+      - db_root_password
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - inception_net
+
+  wordpress:
+    build: .requirements/wordpress
+    image: wordpress:v1337
+    container_name: wordpress
+    restart: on-failure
+    depends_on:
+      - mariadb
+    env_file: .env
+    secrets:
+      - db_password
+      - credentials
+    volumes:
+      - wordpress_data:/var/www/html
+    networks:
+      - inception_net
+
+  nginx:
+    build: requirements/nginx
+    image: nginx:v1337
+    contianer_name: nginx
+    restart: on-failure
+    depends_on:
+      - wordpress
+    ports:
+      - "443:443"
+    volumes:
+      - wordpress_data:/var/www/html
+    networks:
+      - inception_net
+
+volumes:
+  mariadb_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/aabouriz/data/mariadb
+
+  wordpress_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/aabouriz/data/wordpress
+
+network:
+  inception_net:
+    driver: bridge
+
+secrets:
+  db_password:
+    file: ../secrets/db_password.txt
+  db_root_password:
+    file: ../secrets/db_root_password.txt
+  credentials:
+    file: ../secrets/credentials.txt
