@@ -4,7 +4,7 @@ DATA_DIR = /home/aabouriz/data
 
 up:
 	@mkdir -p $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
-	$(COMPOSE) ip -d --build
+	$(COMPOSE) up -d --build
 
 down:
 	$(COMPOSE) down

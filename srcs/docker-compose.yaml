@@ -1,6 +1,6 @@
 services:
   mariadb:
-    build: .requirements/mariadb
+    build: requirements/mariadb
     image: mariadb:v1337
     container_name: mariadb
     restart: on-failure
@@ -14,7 +14,7 @@ services:
       - inception_net
 
   wordpress:
-    build: .requirements/wordpress
+    build: requirements/wordpress
     image: wordpress:v1337
     container_name: wordpress
     restart: on-failure
@@ -32,7 +32,7 @@ services:
   nginx:
     build: requirements/nginx
     image: nginx:v1337
-    contianer_name: nginx
+    container_name: nginx
     restart: on-failure
     depends_on:
       - wordpress
@@ -58,7 +58,7 @@ volumes:
       o: bind
       device: /home/aabouriz/data/wordpress
 
-network:
+networks:
   inception_net:
     driver: bridge
 
