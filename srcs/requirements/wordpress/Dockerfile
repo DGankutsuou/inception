@@ -1,14 +1,15 @@
 FROM debian:bookworm
 
-RUN ap-get update -y && apt-get install -y \
+RUN apt-get update -y && apt-get install -y \
 	php-fpm \
 	php-mysql \
 	curl \
 	mariadb-client \
-	&& rm -rm /vat/lib/apt/lists/*
+	&& rm -rf /vat/lib/apt/lists/*
 
 RUN curl -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
 	-o /usr/local/bin/wp && \
+	chmod +x /usr/local/bin/wp
 
 RUN sed -i "s|listen = run/php/php8.2-fpm.sock|listen = 9000|g" \
 	/etc/php/8.2/fpm/pool.d/www.conf && \
