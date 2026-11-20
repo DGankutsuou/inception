@@ -1,13 +1,13 @@
 #!/bin/bash
 set -e
 
-if [ -f /run/secrets/db_password ] && MYSQL_PASSWORD=$(cat /run/secrets/db_password)
-if [ -f /run/secrets/db_password ] && MYSQL_ROOT_PASSWORD=$(cat /run/secrets/db_root_password)
+[ -f "/run/secrets/db_password" ] && MYSQL_PASSWORD=$(cat /run/secrets/db_password)
+[ -f "/run/secrets/db_root_password" ] && MYSQL_ROOT_PASSWORD=$(cat /run/secrets/db_root_password)
 
 
 chown -R mysql:mysql /var/lib/mysql
 
-if [ ! -f /var/lib/mysql/mysql ]; then
+if [ ! -f "/var/lib/mysql/mysql" ]; then
 	echo "volume is empty: Initializing MariaDB system tables..."
 	mariadb-install-db --user=mysql --datadir=/var/lib/mysql
 fi
