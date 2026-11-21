@@ -24,4 +24,4 @@ fclean:
 
 re: fclean up
 
-.PHONY: all up dpwn stop start clean fclean re
+.PHONY: all up down stop start clean fclean re
