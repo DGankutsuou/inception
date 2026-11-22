@@ -7,7 +7,7 @@ set -e
 
 chown -R mysql:mysql /var/lib/mysql
 
-if [ ! -f "/var/lib/mysql/mysql" ]; then
+if [ ! -d "/var/lib/mysql/mysql" ]; then
 	echo "volume is empty: Initializing MariaDB system tables..."
 	mariadb-install-db --user=mysql --datadir=/var/lib/mysql
 fi

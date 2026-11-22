@@ -48,7 +48,7 @@ if ! wp plugin is-installed redis-cache --allow-root; then
 	echo "Installing and enabling Redis Object Cache..."
 	wp config set WP_REDIS_HOST redis --allow-root
 	wp config set WP_REDIS_PORT 6379 --raw --allow-root
-	wp config set WP_CASHE true --raw --allow-root
+	wp config set WP_CACHE true --raw --allow-root
 	wp plugin install redis-cache --activate --allow-root
 	wp redis enable --allow-root
 fi

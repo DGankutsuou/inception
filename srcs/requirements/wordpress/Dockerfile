@@ -6,7 +6,7 @@ RUN apt-get update -y && apt-get install -y \
 	php-redis \
 	curl \
 	mariadb-client \
-	&& rm -rf /vat/lib/apt/lists/*
+	&& rm -rf /var/lib/apt/lists/*
 
 RUN curl -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
 	-o /usr/local/bin/wp && \

@@ -2,7 +2,7 @@ FROM debian:bookworm
 
 RUN apt-get update -y && apt-get install -y \
     mariadb-server \
-    && rm -rf /var/lib/apt/list/*
+    && rm -rf /var/lib/apt/lists/*
 
 RUN mkdir -p /run/mysqld && \
     chown -R mysql:mysql /run/mysqld && \
