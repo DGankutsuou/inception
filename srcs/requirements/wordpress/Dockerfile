@@ -3,6 +3,7 @@ FROM debian:bookworm
 RUN apt-get update -y && apt-get install -y \
 	php-fpm \
 	php-mysql \
+	php-redis \
 	curl \
 	mariadb-client \
 	&& rm -rf /vat/lib/apt/lists/*

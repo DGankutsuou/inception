@@ -22,7 +22,7 @@ clean: down
 
 fclean:
 	$(COMPOSE) down -v --rmi all
-	sudo rm -rf $(DATA_DIR)/mariadb/* $(DATA_DIR)/wordpress/*
+	sudo rm -rf $(DATA_DIR)/mariadb/ $(DATA_DIR)/wordpress/
 
 re: fclean up
 

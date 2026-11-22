@@ -20,6 +20,7 @@ services:
     restart: on-failure
     depends_on:
       - mariadb
+      - redis
     env_file: .env
     secrets:
       - db_password
@@ -40,6 +41,14 @@ services:
       - "443:443"
     volumes:
       - wordpress_data:/var/www/html
+    networks:
+      - inception_net
+
+  redis:
+    build: ./requirements/bonus/redis
+    image: redis:v1337
+    container_name: redis
+    restart: on-failure
     networks:
       - inception_net
 
