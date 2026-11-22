@@ -1,6 +1,8 @@
-COMPOSE = docker compose -f srcs/docker-compose.yaml
+COMPOSE = docker compose -f srcs/docker-compose.yml
 
 DATA_DIR = /home/aabouriz/data
+
+all: up
 
 up:
 	@mkdir -p $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
