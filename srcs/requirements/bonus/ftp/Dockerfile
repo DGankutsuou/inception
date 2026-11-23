@@ -2,7 +2,7 @@ FROM debian:bookworm
 
 RUN apt-get update -y && apt-get install -y \
   vsftpd && \
-  rm -rf /var/lib/lists/*
+  rm -rf /var/lib/apt/lists/*
 
 RUN mkdir -p /var/run/vsftpd/empty
 

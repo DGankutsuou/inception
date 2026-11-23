@@ -1,4 +1,4 @@
-#!bin/bash
+#!/bin/bash
 set -e
 
 [ -f /run/secrets/credentials ] && source /run/secrets/credentials
