@@ -2,7 +2,7 @@
 set -e
 
 [ -f "/run/secrets/db_password" ] && MYSQL_PASSWORD=$(cat /run/secrets/db_password)
-[ -f "/run/secrets/credentials" ] && source /run/secrets/credentials
+[ -f "/run/secrets/wp_passwords" ] && source /run/secrets/wp_passwords
 
 for i in $(seq 1 30); do
 	if mariadb-admin ping -h mariadb -u "${MYSQL_USER}" -p"${MYSQL_PASSWORD}" --silent; then

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-[ -f /run/secrets/credentials ] && source /run/secrets/credentials
+[ -f /run/secrets/ftp_password ] && source /run/secrets/ftp_password
 
 if ! id "${FTP_USER}" &>/dev/null; then
   echo "Creating FTP user: ${FTP_USER}..."
@@ -11,7 +11,7 @@ if ! id "${FTP_USER}" &>/dev/null; then
 fi
 
 echo "Configuring /var/www/html ownership and permissions..."
-chown -R www-data:www-data /var/www/html
+chgrp -R www-data /var/www/html
 chmod -R g+w /var/www/html
 
 exec /usr/sbin/vsftpd /etc/vsftpd.conf
