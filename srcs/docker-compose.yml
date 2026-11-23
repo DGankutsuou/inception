@@ -52,6 +52,24 @@ services:
     networks:
       - inception_net
 
+  ftp:
+    build: ./requirements/bonus/ftp
+    image: ftp:v1337
+    container_name: ftp
+    restart: on-failure
+    depends_on:
+      - wordpress
+    env_file: .env
+    secrets:
+      - credentials
+    ports:
+      - "21:21"
+      - "21100-21110:21100-21110"
+    volumes:
+      - wordpress_data:/var/www/html
+    networks:
+      - inception_net
+
 volumes:
   mariadb_data:
     driver: local

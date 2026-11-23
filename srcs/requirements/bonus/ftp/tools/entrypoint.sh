@@ -10,6 +10,7 @@ if ! id "${FTP_USER}" &>/dev/null; then
   echo "${FTP_USER}" > /etc/vsftpd.userlist
 fi
 
+echo "Configuring /var/www/html ownership and permissions..."
 chown -R www-data:www-data /var/www/html
 chmod -R g+w /var/www/html
 
