@@ -1,6 +1,6 @@
 FROM debian:bookworm
 
-RUN apt-get update -y && apt-get install -y \
+RUN apt-get update -y && apt-get install -y --no-install-recommends \
   vsftpd && \
   rm -rf /var/lib/apt/lists/*
 
