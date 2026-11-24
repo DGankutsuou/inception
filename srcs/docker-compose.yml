@@ -37,6 +37,7 @@ services:
     restart: on-failure
     depends_on:
       - wordpress
+      - adminer
     ports:
       - "443:443"
     volumes:
@@ -67,6 +68,16 @@ services:
       - "21100-21110:21100-21110"
     volumes:
       - wordpress_data:/var/www/html
+    networks:
+      - inception_net
+
+  adminer:
+    build: ./requirements/bonus/adminer
+    image: adminer:v1337
+    container_name: adminer
+    restart: on-failure
+    depends_on:
+      - mariadb
     networks:
       - inception_net
 
