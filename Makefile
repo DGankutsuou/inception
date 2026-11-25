@@ -5,7 +5,7 @@ DATA_DIR = /home/aabouriz/data
 all: up
 
 up:
-	@mkdir -p $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
+	@mkdir -p $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress $(DATA_DIR)/portainer/
 	$(COMPOSE) up -d --build
 
 down:
@@ -22,7 +22,7 @@ clean: down
 
 fclean:
 	$(COMPOSE) down -v --rmi all
-	sudo rm -rf $(DATA_DIR)/mariadb/ $(DATA_DIR)/wordpress/
+	sudo rm -rf $(DATA_DIR)/mariadb/ $(DATA_DIR)/wordpress/ $(DATA_DIR)/portainer/
 
 re: fclean up
 

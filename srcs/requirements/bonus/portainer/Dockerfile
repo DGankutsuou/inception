@@ -21,6 +21,6 @@ CMD [ \
   "-H", "unix:///var/run/docker.sock", \
   "--data=/data", \
   "--http-enabled", \
-  "--base-url=/potainer", \
-  "--trusted-origins=aabouriz.42.fr" \
+  "--base-url=/portainer", \
+  "--trusted-origins=https://aabouriz.42.fr" \
 ]

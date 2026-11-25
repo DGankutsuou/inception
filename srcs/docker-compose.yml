@@ -39,6 +39,7 @@ services:
       - wordpress
       - adminer
       - static
+      - portainer
     ports:
       - "443:443"
     volumes:
@@ -90,6 +91,17 @@ services:
     networks:
       - inception_net
 
+  portainer:
+    build: ./requirements/bonus/portainer
+    image: portainer:v1337
+    container_name: portainer
+    restart: on-failure
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    networks:
+      - inception_net
+
 volumes:
   mariadb_data:
     driver: local
@@ -104,6 +116,13 @@ volumes:
       type: none
       o: bind
       device: /home/aabouriz/data/wordpress
+  
+  portainer_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/aabouriz/data/portainer
 
 networks:
   inception_net:
