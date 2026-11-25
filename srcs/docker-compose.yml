@@ -38,6 +38,7 @@ services:
     depends_on:
       - wordpress
       - adminer
+      - static
     ports:
       - "443:443"
     volumes:
@@ -78,6 +79,14 @@ services:
     restart: on-failure
     depends_on:
       - mariadb
+    networks:
+      - inception_net
+
+  static:
+    build: ./requirements/bonus/static
+    image: static:v1337
+    container_name: static
+    restart: on-failure
     networks:
       - inception_net
 

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inception Static Calculator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .calc {
+      width: 320px;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #38bdf8;
+      margin-bottom: 10px;
+      text-align: right;
+    }
+    .screen {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: right;
+      word-wrap: break-word;
+    }
+    .prev { font-size: 14px; color: #94a3b8; min-height: 20px; }
+    .curr { font-size: 34px; font-weight: 600; min-height: 42px; }
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      height: 56px;
+      border: none;
+      border-radius: 12px;
+      font-size: 19px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #334155;
+      color: #f8fafc;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    button:hover { background: #475569; }
+    button:active { transform: scale(0.95); }
+    .op { background: #0284c7; }
+    .op:hover { background: #0369a1; }
+    .action { background: #475569; color: #cbd5e1; }
+    .eq { background: #10b981; grid-column: span 2; }
+    .eq:hover { background: #059669; }
+    .zero { grid-column: span 2; }
+  </style>
+</head>
+<body>
+  <main class="calc">
+    <div class="badge">lighttpd // static container</div>
+    <div class="screen">
+      <div class="prev" id="prev"></div>
+      <div class="curr" id="curr">0</div>
+    </div>
+    <div class="keys">
+      <button class="action" data-act="clear">AC</button>
+      <button class="action" data-act="del">DEL</button>
+      <button class="action" data-act="sign">+/-</button>
+      <button class="op" data-op="/">/</button>
+
+      <button data-num="7">7</button>
+      <button data-num="8">8</button>
+      <button data-num="9">9</button>
+      <button class="op" data-op="*">x</button>
+
+      <button data-num="4">4</button>
+      <button data-num="5">5</button>
+      <button data-num="6">6</button>
+      <button class="op" data-op="-">-</button>
+
+      <button data-num="1">1</button>
+      <button data-num="2">2</button>
+      <button data-num="3">3</button>
+      <button class="op" data-op="+">+</button>
+
+      <button class="zero" data-num="0">0</button>
+      <button data-num=".">.</button>
+      <button class="eq" data-act="eq">=</button>
+    </div>
+  </main>
+
+  <script>
+    const prevEl = document.getElementById("prev");
+    const currEl = document.getElementById("curr");
+    let curr = "0", prev = "", op = null, resetNext = false;
+
+    function render() {
+      currEl.textContent = curr;
+      prevEl.textContent = op ? `${prev} ${op}` : "";
+    }
+
+    function compute(a, b, operator) {
+      const x = parseFloat(a), y = parseFloat(b);
+      if (Number.isNaN(x) || Number.isNaN(y)) return "0";
+      if (operator === "/" && y === 0) return "Error";
+      const res = { "+": x + y, "-": x - y, "*": x * y, "/": x / y }[operator];
+      return String(Math.round(res * 1e10) / 1e10);
+    }
+
+    function appendNum(n) {
+      if (curr === "Error" || resetNext) { curr = n === "." ? "0." : n; resetNext = false; }
+      else if (n === "." && curr.includes(".")) return;
+      else curr = curr === "0" && n !== "." ? n : curr + n;
+      render();
+    }
+
+    function chooseOp(nextOp) {
+      if (curr === "Error") return;
+      if (op && !resetNext) curr = compute(prev, curr, op);
+      prev = curr;
+      op = nextOp;
+      resetNext = true;
+      render();
+    }
+
+    function runAction(act) {
+      if (act === "clear") { curr = "0"; prev = ""; op = null; resetNext = false; }
+      else if (act === "del") { curr = curr.length > 1 && curr !== "Error" ? curr.slice(0, -1) : "0"; }
+      else if (act === "sign" && curr !== "0" && curr !== "Error") {
+        curr = curr.startsWith("-") ? curr.slice(1) : "-" + curr;
+      }
+      else if (act === "eq" && op) {
+        curr = compute(prev, curr, op);
+        prev = ""; op = null; resetNext = true;
+      }
+      render();
+    }
+
+    document.querySelector(".keys").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      if (btn.dataset.num) appendNum(btn.dataset.num);
+      else if (btn.dataset.op) chooseOp(btn.dataset.op);
+      else if (btn.dataset.act) runAction(btn.dataset.act);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if ("0123456789.".includes(e.key)) appendNum(e.key);
+      else if ("+-*/".includes(e.key)) chooseOp(e.key);
+      else if (e.key === "Enter" || e.key === "=") runAction("eq");
+      else if (e.key === "Backspace") runAction("del");
+      else if (e.key === "Escape") runAction("clear");
+    });
+  </script>
+</body>
+</html>
