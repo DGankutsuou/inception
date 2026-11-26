@@ -174,23 +174,17 @@ make          # Creates /home/aabouriz/data/* directories, builds all 8 images, 
 
 ## Resources
 
-### Official Documentation & Technical References
+### Learning Resources & References
 
-- **Docker Engine & Dockerfile Best Practices:** https://docs.docker.com/build/building/best-practices/
-- **Docker Compose Specification & Secrets:** https://docs.docker.com/compose/how-tos/use-secrets/
-- **Docker Networking & Volumes:** https://docs.docker.com/engine/network/ and https://docs.docker.com/engine/storage/volumes/
-- **NGINX Documentation (TLS, Reverse Proxy, FastCGI):** https://nginx.org/en/docs/
-- **MariaDB Server & `--bootstrap` Reference:** https://mariadb.com/kb/en/documentation/
-- **PHP-FPM & WP-CLI Handbook:** https://www.php.net/manual/en/install.fpm.php and https://developer.wordpress.org/cli/commands/
-- **Redis Configuration & Eviction Policies:** https://redis.io/docs/latest/operate/oss_and_stack/reference/eviction/
-- **vsftpd Manual (`vsftpd.conf`):** https://security.appspot.com/vsftpd/vsftpd_conf.html
-- **Lighttpd Documentation:** https://redmine.lighttpd.net/projects/lighttpd/wiki
-- **Adminer Documentation:** https://www.adminer.org/
-- **Portainer Documentation (Reverse Proxy & Subpath):** https://docs.portainer.io/
+- **Course:** [KodeKloud — Docker Training Course for the Absolute Beginner](https://app.kodekloud.com/learn/course/docker-training-course-for-the-absolute-beginner/overview)
+- **Book:** *Docker Deep Dive: Zero to Docker in a Single Book* (2025 Edition) by Nigel Poulton
+- **Video Tutorial:** [Docker & Containerization Deep-Dive Walkthrough (YouTube)](https://youtu.be/PrusdhS2lmo?si=-xEUv2o-dbcF4M8Z)
+- **Official Documentation:** [Docker Docs](https://docs.docker.com/) | [NGINX Docs](https://nginx.org/en/docs/) | [MariaDB Docs](https://mariadb.com/kb/en/documentation/) | [WP-CLI Handbook](https://developer.wordpress.org/cli/commands/) | [Redis Docs](https://redis.io/docs/) | [Portainer Docs](https://docs.portainer.io/)
 
 ### Use of AI
 
-In accordance with the 42 AI Guidelines, AI tools were used strictly as a learning and review assistant — **not** as a blind code generator:
-- **Architecture & Code Review:** Auditing custom Dockerfiles, `docker-compose.yml`, NGINX proxy directives, Lighttpd syntax, and shell entrypoint scripts for edge cases (such as TLS versions, permission handling, and idempotency).
-- **Conceptual Preparation:** Running mock oral defense Q&A quizzes covering Docker internals, PID 1 signal handling, networking, volumes, FastCGI, Redis caching, passive FTP, and reverse-proxy routing.
-- **Documentation Structuring:** Assisting in organizing and proofreading `README.md`, `USER_DOC.md`, and `DEV_DOC.md` to ensure every requirement from the v5.4 subject is clearly and accurately documented.
+In accordance with the 42 AI Guidelines, I used **Gemini** as a technical tutor, review partner, and debugging assistant throughout this project following a theory-first workflow before implementing each service:
+
+- **Conceptual Learning & Quizzes:** For every service in the stack (NGINX, MariaDB, WordPress, Redis, vsftpd, Adminer, lighttpd, and Portainer), I used Gemini to study core Docker and Linux concepts — including PID 1 process management, image layers, Passive FTP, `fastcgi_pass` vs. `proxy_pass`, WebSockets, and `/var/run/docker.sock` — and to run mock defense quizzes to test my understanding.
+- **Drafting, Review & Debugging:** I used Gemini to help draft, review, and refine Dockerfiles, service configurations, entrypoint scripts, and project documentation (`README.md`, `USER_DOC.md`, `DEV_DOC.md`), troubleshoot runtime issues (such as volume/credential mismatches, Redis caching behavior, and reverse-proxy routing), and perform pre-defense compliance checks.
+- **Ownership & Verification:** All services were manually built, wired together, debugged, and verified on my local Virtual Machine.
