@@ -222,7 +222,7 @@ An evaluator looks at `o: bind` and says: *"Hey! That says `o: bind` — you're 
 How do you prove them wrong, both **conceptually** and with a **Docker CLI command** (`docker inspect` / `docker volume ls`)? What is the actual difference between a Docker named volume configured with `driver_opts` (`o: bind`) vs a direct bind mount (`- /home/aabouriz/data/mariadb:/var/lib/mysql`)?
 
 **Answer:**
-
+the subject forbids direct bind mounts, what I am doing here it a named volume that is bound to path in my host, a volume is bound in a default directory made by Docker, but the subject says that wemust bind our named volumes into /home/aabouriz/data/ ; by doing so; our named volume will refere to our spicified device that we can access and control. a direct bind mount will make the path /home/aabouriz/data/mariadb out of docker control! you can't control it via docker nor inspect it. (I think there are more differences but I f)
 
 ---
 
