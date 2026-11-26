@@ -54,5 +54,6 @@ if ! wp plugin is-installed redis-cache --allow-root; then
 fi
 
 chown -R www-data:www-data /var/www/html
+chmod -R g+w /var/www/html
 
 exec php-fpm8.2 -F
